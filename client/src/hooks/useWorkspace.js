@@ -53,48 +53,74 @@ export default function useWorkspace() {
                 fetchIncidents("OPEN")
             ]);
 
-            const failedRequest = results.find(
-                result => result.status === "rejected"
-            );
-
-            if (failedRequest) {
-                throw failedRequest.reason;
-            }
-
-            const [
-                serviceData,
-                topologyData,
-                incidentData
-            ] = results.map(result => result.value);
-
             if (!mounted.current) return;
 
-            setServices(serviceData);
-            setTopology(topologyData);
-            setIncidents(incidentData);
+            const [
+                serviceResult,
+                topologyResult,
+                incidentResult
+            ] = results;
 
-            setSelectedServiceId(previous => {
-                const stillExists = serviceData.some(
-                    service => service._id === previous
+            const failures = [];
+
+            if (serviceResult.status === "fulfilled") {
+                const serviceData = serviceResult.value;
+
+                setServices(serviceData);
+
+                setSelectedServiceId(previous => {
+                    const stillExists = serviceData.some(
+                        service => service._id === previous
+                    );
+
+                    if (stillExists) return previous;
+
+                    const failedService = serviceData.find(
+                        service =>
+                            service.status === "DOWN" &&
+                            service.isMonitoring
+                    );
+
+                    return (
+                        failedService?._id ||
+                        serviceData[0]?._id ||
+                        null
+                    );
+                });
+            } else {
+                failures.push(
+                    `Services: ${getErrorMessage(
+                        serviceResult.reason
+                    )}`
                 );
+            }
 
-                if (stillExists) return previous;
-
-                const failedService = serviceData.find(
-                    service =>
-                        service.status === "DOWN" &&
-                        service.isMonitoring
+            if (topologyResult.status === "fulfilled") {
+                setTopology(topologyResult.value);
+            } else {
+                failures.push(
+                    `Topology: ${getErrorMessage(
+                        topologyResult.reason
+                    )}`
                 );
+            }
 
-                return (
-                    failedService?._id ||
-                    serviceData[0]?._id ||
-                    null
+            if (incidentResult.status === "fulfilled") {
+                setIncidents(incidentResult.value);
+            } else {
+                failures.push(
+                    `Incidents: ${getErrorMessage(
+                        incidentResult.reason
+                    )}`
                 );
-            });
+            }
 
-            setLastSyncedAt(new Date());
-            setError("");
+            if (failures.length === 0) {
+                setLastSyncedAt(new Date());
+                setError("");
+            } else {
+                setError(failures.join(" "));
+            }
 
         } catch (error) {
             if (mounted.current) {
