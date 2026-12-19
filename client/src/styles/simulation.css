@@ -1,0 +1,326 @@
+/* =========================================
+   INFRAPULSE OBSERVATORY
+   Failure laboratory
+   ========================================= */
+
+.simulation-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #eae9e2;
+}
+
+.simulation-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #f4f3ed;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.simulation-mode {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid #bfc2b5;
+    color: #626d42;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+}
+
+.simulation-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* Simulation controls */
+
+.simulation-control {
+    padding: 18px;
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+}
+
+.simulation-control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.simulation-control-row select {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.simulation-control-row button {
+    flex-shrink: 0;
+}
+
+.simulation-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: #69705f;
+    font-size: 11px;
+}
+
+/* Result heading */
+
+.simulation-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.simulation-stale {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #faf0d8;
+    border: 1px solid #ac762d;
+    color: #8b6026;
+    font-size: 12px;
+}
+
+/* Metrics */
+
+.simulation-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #bfc2b5;
+    border-left: 1px solid #bfc2b5;
+}
+
+.simulation-metric {
+    min-width: 0;
+    padding: 16px;
+    background: #f4f3ed;
+    border-right: 1px solid #bfc2b5;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.simulation-metric-value {
+    margin: 10px 0 8px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 28px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Shared analysis panels */
+
+.simulation-panel {
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+}
+
+.simulation-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.simulation-panel-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #bfc2b5;
+    color: #69705f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* BFS propagation trace */
+
+.propagation-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 20px;
+    background-color: #eae9e2;
+}
+
+.propagation-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.propagation-node-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.propagation-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: 210px;
+    max-width: 100%;
+    padding: 16px 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border-radius: 2px;
+}
+
+.propagation-node.origin {
+    background: #f8eee7;
+    border: 1px solid #b64032;
+    border-left: 4px solid #b64032;
+}
+
+.propagation-node.impacted {
+    background: #faf5e9;
+    border: 1px solid #ac762d;
+    border-left: 4px solid #ac762d;
+}
+
+.propagation-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 360px;
+    padding: 18px;
+    text-align: center;
+}
+
+/* Affected service table */
+
+.impact-table-wrapper {
+    overflow-x: auto;
+}
+
+.impact-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.impact-table th {
+    padding: 12px 14px;
+    background: #e3e5db;
+    border-bottom: 1px solid #bfc2b5;
+    color: #69705f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.impact-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #d3d5cb;
+}
+
+.impact-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.impact-exposure {
+    color: #ac762d;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+}
+
+/* Empty and loading states */
+
+.simulation-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 330px;
+    padding: 28px;
+    background-color: #f4f3ed;
+    border: 1px dashed #bfc2b5;
+}
+
+/* Methodology */
+
+.simulation-method {
+    padding: 16px;
+    border: 1px solid #bfc2b5;
+    background: #e3e5db;
+}
+
+.simulation-method-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: #626d42;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+    .simulation-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .simulation-page-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    .simulation-page-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .simulation-page-content {
+        padding: 14px;
+    }
+
+    .simulation-control-row {
+        flex-wrap: wrap;
+    }
+
+    .simulation-control-row select {
+        flex-basis: 100%;
+    }
+
+    .simulation-metric {
+        padding: 12px;
+    }
+
+    .simulation-metric-value {
+        font-size: 22px;
+    }
+
+    .propagation-canvas {
+        padding: 20px 12px;
+    }
+}

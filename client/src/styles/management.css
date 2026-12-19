@@ -1,0 +1,481 @@
+/* =========================================
+   INFRAPULSE OBSERVATORY
+   Service and dependency management
+   ========================================= */
+
+.management-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background: #eae9e2;
+    overflow: hidden;
+}
+
+.management-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #f4f3ed;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.management-page-content {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow: auto;
+}
+
+/* Registry metrics */
+
+.registry-metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid #bfc2b5;
+    border-left: 1px solid #bfc2b5;
+}
+
+.registry-metric {
+    padding: 14px;
+    min-width: 0;
+    background: #f4f3ed;
+    border-right: 1px solid #bfc2b5;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.registry-metric-value {
+    margin-top: 8px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 26px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Management tabs */
+
+.management-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.management-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 2px;
+    border-bottom: 2px solid transparent;
+    color: #69705f;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.management-tab.active {
+    color: #626d42;
+    border-bottom-color: #626d42;
+}
+
+/* Registry toolbar */
+
+.registry-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.registry-search {
+    position: relative;
+    flex: 1;
+    min-width: 160px;
+}
+
+.registry-search > svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #69705f;
+    pointer-events: none;
+}
+
+.registry-search .field-control {
+    padding-left: 36px;
+    font-size: 12px;
+}
+
+.registry-filter {
+    width: 145px;
+    font-size: 12px;
+}
+
+/* Service registry table */
+
+.registry-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #bfc2b5;
+}
+
+.registry-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: #f4f3ed;
+    white-space: nowrap;
+}
+
+.registry-table th {
+    padding: 12px 14px;
+    background: #e3e5db;
+    border-bottom: 1px solid #bfc2b5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #69705f;
+}
+
+.registry-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #d3d5cb;
+}
+
+.registry-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.registry-table tbody tr:hover {
+    background: #eeefe6;
+}
+
+.registry-service-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #292c27;
+    cursor: pointer;
+}
+
+.registry-service-name:hover {
+    color: #626d42;
+    text-decoration: underline;
+}
+
+.registry-endpoint {
+    max-width: 260px;
+    margin-top: 5px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: #69705f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.registry-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Icon buttons */
+
+.management-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: #69705f;
+    cursor: pointer;
+}
+
+.management-icon-button:not(:disabled):hover {
+    border-color: #bfc2b5;
+    background: #e3e5db;
+    color: #292c27;
+}
+
+.management-icon-button.danger {
+    color: #b64032;
+}
+
+.management-icon-button.danger:not(:disabled):hover {
+    border-color: #d5b4a7;
+    background: #f0dfd8;
+    color: #b64032;
+}
+
+/* Modal */
+
+.management-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(520px, calc(100vw - 32px));
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: #f4f3ed;
+    border: 1px solid #929b80;
+    border-radius: 3px;
+    color: #292c27;
+    box-shadow: 0 12px 50px rgba(41, 46, 40, 0.18);
+}
+
+.management-modal::backdrop {
+    background: rgba(41, 46, 40, 0.55);
+}
+
+.management-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.management-modal-content {
+    padding: 20px;
+}
+
+/* Forms */
+
+.management-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.management-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.management-field .field-control {
+    font-size: 13px;
+}
+
+.management-field textarea {
+    resize: vertical;
+}
+
+.management-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.management-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #bfc2b5;
+}
+
+/* Error and deletion states */
+
+.management-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #f0dfd8;
+    border: 1px solid #d5b4a7;
+    color: #b64032;
+    font-size: 12px;
+}
+
+.management-delete-warning {
+    margin-top: 18px;
+    padding: 14px;
+    background: #f0dfd8;
+    border-left: 3px solid #b64032;
+    color: #b64032;
+}
+
+.danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #b64032;
+    border: 1px solid #b64032;
+    border-radius: 2px;
+    color: #faf9f2;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.danger-button:not(:disabled):hover {
+    background: #99362a;
+}
+
+/* Empty states */
+
+.management-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #69705f;
+    background: #f4f3ed;
+    border: 1px dashed #bfc2b5;
+}
+
+/* Dependency manager */
+
+.dependency-manager {
+    padding-top: 22px;
+}
+
+.management-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.dependency-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dependency-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        100px
+        minmax(0, 1fr)
+        30px;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+}
+
+.dependency-service {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    background: #faf9f2;
+    border: 1px solid #bfc2b5;
+    overflow-wrap: anywhere;
+}
+
+.dependency-direction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #626d42;
+}
+
+.dependency-direction .technical-label {
+    font-size: 9px;
+}
+
+.dependency-explanation {
+    padding: 14px;
+    background: #e3e5db;
+    border-left: 3px solid #626d42;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+    .registry-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .management-page-content {
+        padding: 18px;
+    }
+
+    .registry-metric-value {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 760px) {
+    .management-page-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .management-page-content {
+        padding: 14px;
+    }
+
+    .registry-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .registry-toolbar {
+        align-items: stretch;
+    }
+
+    .registry-search {
+        flex-basis: 100%;
+    }
+
+    .registry-filter {
+        flex: 1;
+    }
+
+    .management-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dependency-row {
+        grid-template-columns: minmax(0, 1fr) 30px;
+        gap: 8px;
+    }
+
+    .dependency-direction {
+        grid-column: 1;
+    }
+
+    .dependency-direction > svg {
+        transform: rotate(90deg);
+    }
+
+    .dependency-service {
+        grid-column: 1;
+    }
+
+    .dependency-row > button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}

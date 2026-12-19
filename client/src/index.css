@@ -1,0 +1,241 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "IBM Plex Sans", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+
+    --color-background: #eae9e2;
+    --color-surface: #e3e5db;
+    --color-card: #f4f3ed;
+    --color-paper: #faf9f2;
+
+    --color-border: #bfc2b5;
+    --color-border-light: #d3d5cb;
+
+    --color-ink: #292c27;
+    --color-muted: #69705f;
+
+    --color-primary: #626d42;
+    --color-navigation: #292e28;
+    --color-rail: #353b31;
+
+    --color-success: #397451;
+    --color-danger: #b64032;
+    --color-warning: #ac762d;
+}
+
+:root {
+    font-family: "IBM Plex Sans", sans-serif;
+    color: #292c27;
+    background: #eae9e2;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+button,
+a,
+input,
+select {
+    transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+:focus-visible {
+    outline: 2px solid #626d42;
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #d8dfc7;
+    color: #292c27;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eae9e2;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #aeb4a3;
+}
+
+.technical-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #69705f;
+}
+
+.metric-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+}
+
+.topology-canvas {
+    background-color: #f4f3ed;
+    background-image: radial-gradient(
+        #b9beae 0.8px,
+        transparent 0.8px
+    );
+    background-size: 18px 18px;
+}
+
+.blueprint-grid {
+    background-image:
+        linear-gradient(
+            #bfc2b540 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #bfc2b540 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+}
+
+.workbench-panel {
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+}
+
+.field-control {
+    width: 100%;
+    padding: 11px 13px;
+    background: #faf9f2;
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+    outline: none;
+    font-size: 14px;
+}
+
+.field-control:focus {
+    border-color: #626d42;
+    box-shadow: 0 0 0 1px #626d42;
+}
+
+.field-control::placeholder {
+    color: #858c7c;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #626d42;
+    color: #ffffff;
+    padding: 10px 16px;
+    border: 1px solid #626d42;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #505b35;
+}
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    color: #292c27;
+    padding: 9px 14px;
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: #e3e5db;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.signal-block {
+    width: 7px;
+    height: 14px;
+    background: #626d42;
+    animation: signal-pulse 1.2s infinite;
+}
+
+@keyframes signal-pulse {
+    0%, 100% {
+        opacity: 0.2;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+.field-control.pr-12 {
+    padding-right: 48px;
+}
+
+.primary-button.justify-between {
+    justify-content: space-between;
+}

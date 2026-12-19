@@ -1,0 +1,243 @@
+/* =========================================
+   INFRAPULSE OBSERVATORY
+   Diagnostic analytics
+   ========================================= */
+
+.service-analytics {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #bfc2b5;
+    min-width: 0;
+}
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* Analytics metrics */
+
+.analytics-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #bfc2b5;
+    border-left: 1px solid #bfc2b5;
+}
+
+.analytics-metric {
+    min-width: 0;
+    padding: 11px 12px;
+    background: #faf9f2;
+    border-right: 1px solid #bfc2b5;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.analytics-metric .technical-label {
+    font-size: 9px;
+}
+
+.analytics-metric-value {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* Analytics tabs */
+
+.analytics-tabs {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.analytics-tab {
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+    font-weight: 500;
+    color: #69705f;
+    background: transparent;
+    cursor: pointer;
+}
+
+.analytics-tab:hover {
+    color: #292c27;
+}
+
+.analytics-tab.active {
+    color: #626d42;
+    border-bottom-color: #626d42;
+}
+
+/* Response time chart */
+
+.analytics-chart-section {
+    margin-top: 16px;
+    min-width: 0;
+}
+
+.response-chart {
+    width: 100%;
+    height: 180px;
+    min-width: 0;
+}
+
+.analytics-tooltip {
+    padding: 10px 12px;
+    border: 1px solid #bfc2b5;
+    background: #faf9f2;
+    color: #292c27;
+}
+
+/* Health timeline */
+
+.analytics-timeline-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #d3d5cb;
+}
+
+.health-timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.health-timeline-block {
+    flex: 1;
+    min-width: 0;
+    height: 23px;
+    border-radius: 1px;
+    transition: opacity 100ms ease;
+}
+
+.health-timeline-block:hover {
+    opacity: 0.65;
+}
+
+.timeline-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    color: #69705f;
+}
+
+.timeline-legend > span {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+}
+
+/* Health check table */
+
+.analytics-table-section {
+    margin-top: 16px;
+}
+
+.health-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #bfc2b5;
+}
+
+.health-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.health-table th {
+    background: #e3e5db;
+    padding: 9px 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #69705f;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.health-table td {
+    padding: 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    border-bottom: 1px solid #d3d5cb;
+}
+
+.health-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.health-table tbody tr:hover {
+    background: #eae9e2;
+}
+
+.health-table-details {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Loading, error and empty states */
+
+.analytics-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    padding: 12px;
+    border: 1px dashed #bfc2b5;
+    color: #69705f;
+    font-size: 11px;
+    text-align: center;
+}
+
+.analytics-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+    background: #f0dfd8;
+    color: #b64032;
+    border: 1px solid #d5b4a7;
+    font-size: 11px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .analytics-metric {
+        padding: 9px;
+    }
+
+    .analytics-metric-value {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 760px) {
+    .analytics-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .health-timeline-block {
+        transition: none;
+    }
+}

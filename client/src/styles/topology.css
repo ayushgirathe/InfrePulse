@@ -1,0 +1,225 @@
+/* =========================================
+   INFRAPULSE OBSERVATORY
+   Interactive topology
+   ========================================= */
+
+.topology-flow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.topology-flow .react-flow {
+    background: transparent;
+}
+
+/* Custom service nodes */
+
+.service-node {
+    position: relative;
+    width: 220px;
+    height: 94px;
+    box-sizing: border-box;
+    background: #faf9f2;
+    border: 1px solid #929b80;
+    border-left: 4px solid #92978a;
+    border-radius: 2px;
+    color: #292c27;
+    overflow: visible;
+    cursor: grab;
+}
+
+.service-node:active {
+    cursor: grabbing;
+}
+
+.service-node-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 11px 5px;
+}
+
+.service-node-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.service-node-status {
+    padding: 0 12px 8px;
+}
+
+.service-node-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-top: 1px solid #d3d5cb;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* Actual monitoring status */
+
+.node-status-up {
+    border-left-color: #397451;
+}
+
+.node-status-down {
+    border-left-color: #b64032;
+}
+
+.node-status-degraded {
+    border-left-color: #ac762d;
+}
+
+.node-status-unknown,
+.node-status-paused {
+    border-left-color: #92978a;
+}
+
+/* Potential failure impact */
+
+.node-impact-origin {
+    border-color: #b64032;
+    border-left-color: #b64032;
+    background: #f8eee7;
+}
+
+.node-impact-direct,
+.node-impact-indirect {
+    border-top-color: #ac762d;
+    border-right-color: #ac762d;
+    border-bottom-color: #ac762d;
+    background: #faf5e9;
+}
+
+.node-selected {
+    outline: 2px solid #626d42;
+    outline-offset: 3px;
+}
+
+/* Connection handles */
+
+.service-node-handle {
+    width: 7px !important;
+    height: 7px !important;
+    background: #626d42 !important;
+    border: 1px solid #faf9f2 !important;
+}
+
+/* React Flow controls */
+
+.topology-flow .react-flow__controls {
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.topology-flow .react-flow__controls-button {
+    width: 30px;
+    height: 30px;
+    background: #f4f3ed;
+    color: #292c27;
+    fill: #292c27;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.topology-flow .react-flow__controls-button:hover {
+    background: #d7dbcd;
+}
+
+.topology-flow .react-flow__minimap {
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+}
+
+.topology-flow .react-flow__attribution {
+    background: #eae9e2;
+    color: #69705f;
+    font-size: 9px;
+}
+
+/* Graph toolbar */
+
+.topology-tool-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+    background: transparent;
+    color: #292c27;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: background 120ms ease;
+}
+
+.topology-tool-button:not(:disabled):hover {
+    background: #e3e5db;
+}
+
+.topology-tool-active {
+    background: #d7dbcd;
+    border-color: #626d42;
+    color: #626d42;
+}
+
+/* Simulation information */
+
+.impact-summary-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 9px 18px;
+    background: #e3e5db;
+    border-bottom: 1px solid #bfc2b5;
+    color: #626d42;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1100px) {
+    .topology-tool-button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .topology-flow .react-flow__minimap {
+        width: 120px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 760px) {
+    .panel-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .topology-flow .react-flow__minimap {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topology-tool-button {
+        transition: none;
+    }
+
+    .react-flow__edge.animated path {
+        animation: none !important;
+    }
+}

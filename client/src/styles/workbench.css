@@ -1,0 +1,405 @@
+/* =========================================
+   INFRAPULSE OBSERVATORY
+   Workbench layout
+   ========================================= */
+
+.workbench-shell {
+    display: grid;
+    grid-template-rows: 56px minmax(0, 1fr) auto;
+    height: 100dvh;
+    min-height: 500px;
+    overflow: hidden;
+    background: #eae9e2;
+}
+
+/* Workspace header */
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 18px;
+    background: #292e28;
+    color: #f4f3ed;
+    border-bottom: 1px solid #41483b;
+}
+
+/* Main workspace structure */
+
+.workbench-body {
+    display: grid;
+    grid-template-columns: 56px 260px minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workbench-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Tool rail */
+
+.tool-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #353b31;
+    padding-top: 12px;
+    border-right: 1px solid #41483b;
+}
+
+.rail-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    color: #b2b8a7;
+    transition: background 120ms ease;
+}
+
+.rail-button:not(:disabled):hover {
+    background: #454e3c;
+    color: #f4f3ed;
+}
+
+.rail-active {
+    background: #4c5540;
+    color: #c4d0a1;
+}
+
+.rail-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #b6c38f;
+}
+
+/* Service explorer */
+
+.service-explorer {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #e3e5db;
+    border-right: 1px solid #bfc2b5;
+}
+
+.explorer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 14px 16px;
+}
+
+.explorer-search,
+.explorer-select {
+    width: 100%;
+    background: #f4f3ed;
+    border: 1px solid #bfc2b5;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #292c27;
+}
+
+.explorer-search {
+    padding: 9px 10px 9px 34px;
+}
+
+.explorer-select {
+    padding: 8px 10px;
+}
+
+.explorer-search:focus,
+.explorer-select:focus {
+    outline: 1px solid #626d42;
+    border-color: #626d42;
+}
+
+.explorer-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.explorer-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid #d3d5cb;
+    text-align: left;
+    transition: background 120ms ease;
+}
+
+.explorer-service:hover {
+    background: #d9ddcf;
+}
+
+.explorer-selected {
+    background: #cdd3c0;
+    border-left-color: #626d42;
+}
+
+.explorer-summary {
+    flex-shrink: 0;
+    margin: 12px;
+    padding: 18px 3px 10px;
+    border-top: 1px solid #bfc2b5;
+}
+
+/* Topology panel */
+
+.topology-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 220px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.panel-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #f4f3ed;
+    border-bottom: 1px solid #bfc2b5;
+}
+
+.topology-viewport {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.topology-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    border-top: 1px solid #d3d5cb;
+    background: #eae9e2;
+}
+
+/* Diagnostic inspector */
+
+.diagnostic-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    height: 310px;
+    flex-shrink: 0;
+    background: #f4f3ed;
+    border-top: 1px solid #bfc2b5;
+}
+
+.diagnostic-section {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.diagnostic-section + .diagnostic-section {
+    border-left: 1px solid #bfc2b5;
+}
+
+.diagnostic-heading {
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border-bottom: 1px solid #bfc2b5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.diagnostic-content {
+    flex: 1;
+    min-height: 0;
+    padding: 17px 18px;
+    overflow: auto;
+}
+
+/* Operational footer */
+
+.workspace-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 12px;
+    background: #d7dbcd;
+    border-top: 1px solid #bfc2b5;
+    color: #69705f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.025em;
+}
+
+/* Connection error */
+
+.workspace-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    color: #b64032;
+    background: #f0dfd8;
+    border-bottom: 1px solid #d4b1a6;
+    font-size: 12px;
+}
+
+/* Smaller desktop screens */
+
+@media (max-width: 1100px) {
+    .workbench-body {
+        grid-template-columns: 48px 220px minmax(0, 1fr);
+    }
+
+    .diagnostic-panel {
+        height: 310px;
+    }
+}
+
+/* Tablet and mobile fallback */
+
+@media (max-width: 760px) {
+    .workbench-shell {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        grid-template-rows: 56px 1fr auto;
+    }
+
+    .workbench-body {
+        grid-template-columns: 44px minmax(0, 1fr);
+        overflow: visible;
+    }
+
+    .tool-rail {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .service-explorer {
+        grid-column: 2;
+        max-height: 300px;
+        border-bottom: 1px solid #bfc2b5;
+    }
+
+    .explorer-summary {
+        display: none;
+    }
+
+    .workbench-main {
+        grid-column: 2;
+        overflow: visible;
+    }
+
+    .topology-panel {
+        min-height: 350px;
+    }
+
+    .diagnostic-panel {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .diagnostic-section {
+        min-height: 190px;
+    }
+
+    .diagnostic-section + .diagnostic-section {
+        border-left: none;
+        border-top: 1px solid #bfc2b5;
+    }
+
+    .workspace-statusbar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail-button,
+    .explorer-service {
+        transition: none;
+    }
+}
+/* Expandable diagnostic inspector */
+
+.diagnostic-heading-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.diagnostic-expand-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: #69705f;
+    cursor: pointer;
+}
+
+.diagnostic-expand-button:hover {
+    border-color: #bfc2b5;
+    background: #e3e5db;
+    color: #292c27;
+}
+
+@media (min-width: 761px) {
+
+    .diagnostic-panel {
+        height: min(310px, 40%);
+    }
+
+    .diagnostic-panel.diagnostic-expanded {
+        height: 72%;
+    }
+
+    .workbench-main:has(.diagnostic-expanded)
+        .topology-panel {
+        min-height: 0;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .diagnostic-expand-button {
+        display: none;
+    }
+
+    .diagnostic-panel.diagnostic-expanded {
+        height: auto;
+    }
+
+}
