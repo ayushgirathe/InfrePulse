@@ -70,28 +70,6 @@ flowchart TD
 
 The browser polls workspace data every 15 seconds. The backend independently schedules monitoring cycles every 15 seconds, checks services whose configured interval has elapsed and processes checks in batches of five. A failed check can create an open incident; a subsequent UP or DEGRADED result resolves it. A partial unique database index helps prevent duplicate open incidents for a service.
 
-### Repository layout
-
-```text
-client/src/
-  components/     Workbench, graph, diagnostics and management UI
-  context/        Authentication state
-  hooks/          Workspace polling and data retrieval
-  layouts/        Application shell
-  pages/          Login, registration and dashboard
-  services/       Axios client and API wrappers
-  styles/         Workbench design system
-  utils/          Graph layout and formatting
-server/src/
-  config/         MongoDB connection
-  controllers/    HTTP request handlers
-  jobs/           Scheduled monitoring
-  middleware/     Authentication, validation and error handling
-  models/         Mongoose schemas
-  routes/         REST endpoints
-  services/       Monitoring, graph traversal and incidents
-  utils/          Supporting utilities
-  validators/     Request schemas
 ```
 
 ### Data model
